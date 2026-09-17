@@ -2,12 +2,11 @@
 // @name        Neopets Healing Springs
 // @namespace   https://github.com/entropia64x/
 // @icon        https://www.neopets.com/favicon.ico
-// @version     1.0.0
+// @version     1.0.1
 //
 // @match       *://www.neopets.com/faerieland/springs.phtml*
 // @grant       GM_setValue
 // @grant       GM_getValue
-// @grant       GM_deleteValue
 // @author      entropia64x
 // @description Select 'Heal my pets' and buys Healing Potion XX each 30 minutes
 // ==/UserScript==
@@ -38,11 +37,10 @@
   function go(url = '') {
     url = `springs.phtml${url}`;
     location.href = url;
+    return;
   }
 
   function reload() {
-    GM_setValue('petsHealed', false);
-    GM_setValue('potionBought', false);
     go();
   }
 
@@ -74,6 +72,9 @@
       return;
     }
   }
+
+  GM_setValue('petsHealed', false);
+  GM_setValue('potionBought', false);
 
   setTimeout(reload, 1000*60*30 + 1000);
 })();
